@@ -594,6 +594,219 @@
     table.err-table { font-size: 12px; }
     .row-detail { max-width: 34ch; }
   }
+
+  /* ---------- View tabs ---------- */
+  .view-tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--line);
+    margin: 0 0 24px;
+    overflow-x: auto;
+  }
+  .view-tabs button {
+    background: transparent;
+    color: var(--ink-soft);
+    border: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    padding: 10px 14px 9px;
+    font-size: 14.5px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .view-tabs button:hover { color: var(--ink); opacity: 1; }
+  .view-tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--action); }
+  .view-tabs button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .tab-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 10px;
+    background: var(--line-soft);
+    color: var(--ink-soft);
+  }
+  .tab-badge.ready { background: var(--warning-bg); color: var(--warning); }
+  .tab-badge.done { background: var(--resolved-bg); color: var(--resolved); }
+
+  /* ---------- Parentally-Placed form ---------- */
+  .pp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .pp-top h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(21px, 3vw, 26px);
+    margin: 0 0 4px;
+  }
+  .pp-top p { margin: 0; color: var(--ink-soft); font-size: 13.5px; max-width: 70ch; line-height: 1.5; }
+  .pp-year label { display: block; font-size: 12px; color: var(--ink-soft); margin-bottom: 4px; }
+  .pp-year select {
+    font: inherit;
+    font-size: 14px;
+    padding: 7px 10px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--paper-raised);
+    color: var(--ink);
+  }
+  .pp-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--line);
+    border-radius: 4px;
+    padding: 14px 16px;
+    margin-bottom: 22px;
+  }
+  .pp-status.ready { border-left-color: var(--warning); }
+  .pp-status.done { border-left-color: var(--resolved); }
+  .pp-status-text strong { display: block; font-size: 15px; margin-bottom: 2px; }
+  .pp-status-text span { font-size: 12.5px; color: var(--ink-soft); }
+  .pp-progress {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 6px;
+  }
+  .pp-status-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pp-status-actions button.ok { background: var(--resolved); border-color: var(--resolved); color: #fff; }
+
+  .pp-block {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 18px 18px 6px;
+    margin-bottom: 18px;
+  }
+  .pp-block-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; margin-bottom: 6px; }
+  .pp-block-head h3 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 18px; margin: 0; }
+  .pp-window {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--action);
+    background: var(--action-bg);
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+  .pp-q {
+    display: grid;
+    grid-template-columns: 34px 1fr 150px;
+    gap: 6px 14px;
+    align-items: start;
+    padding: 14px 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  .pp-block-head + .pp-q { border-top: 0; }
+  .pp-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--action);
+    padding-top: 9px;
+  }
+  .pp-qtext { font-size: 14px; line-height: 1.5; padding-top: 7px; }
+  .pp-field { display: flex; flex-direction: column; gap: 4px; }
+  .pp-field input {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: right;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .pp-field input:focus { outline: 2px solid var(--focus); outline-offset: 0; border-color: var(--focus); }
+  .pp-field input.invalid { border-color: var(--fatal); outline-color: var(--fatal); }
+  .pp-field input.empty { background: var(--paper-raised); border-style: dashed; }
+  .pp-field input:disabled { opacity: .75; cursor: not-allowed; }
+  .pp-meta { font-size: 11px; color: var(--ink-soft); text-align: right; min-height: 14px; line-height: 1.3; }
+  .pp-meta.err { color: var(--fatal); }
+  .pp-meta.saving { color: var(--action); }
+
+  /* Section 2 grid: rows = measure, columns = funding/age band */
+  .pp-grid { display: grid; grid-template-columns: 1fr 170px 170px; gap: 0 16px; }
+  .pp-grid .gh {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-align: right;
+    padding: 4px 0 8px;
+    line-height: 1.35;
+  }
+  .pp-grid .gh b { display: block; color: var(--ink); font-size: 13px; }
+  .pp-grid .gr { padding: 14px 0; border-top: 1px solid var(--line-soft); }
+  .pp-grid .gr-label strong { display: block; font-size: 14.5px; margin-bottom: 3px; }
+  .pp-grid .gr-label span { font-size: 12.5px; color: var(--ink-soft); line-height: 1.45; display: block; }
+  .pp-cell-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--action);
+    display: flex;
+    justify-content: space-between;
+  }
+  .pp-cell-tag em { font-style: normal; font-weight: 500; color: var(--ink-soft); display: none; }
+
+  .pp-checks { margin-bottom: 18px; }
+  .pp-checks ul { list-style: none; margin: 0; padding: 0; }
+  .pp-checks li {
+    font-size: 13.5px;
+    line-height: 1.45;
+    padding: 9px 12px;
+    border-radius: 3px;
+    margin-bottom: 6px;
+    background: var(--line-soft);
+  }
+  .pp-checks li.warn { background: var(--warning-bg); }
+  .pp-checks li.warn::before { content: "Check: "; font-weight: 700; color: var(--warning); }
+  .pp-checks li.ok { background: var(--resolved-bg); }
+  .pp-checks li.ok::before { content: "✓ "; font-weight: 700; color: var(--resolved); }
+  .pp-checks .fine { font-size: 12px; color: var(--ink-soft); margin: 8px 0 0; }
+
+  .pp-notes textarea {
+    width: 100%;
+    min-height: 80px;
+    box-sizing: border-box;
+    font: inherit;
+    font-size: 14px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--paper);
+    color: var(--ink);
+    resize: vertical;
+  }
+  .pp-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+  .pp-intro { font-size: 13px; color: var(--ink-soft); line-height: 1.55; }
+  .pp-intro p { margin: 0 0 8px; }
+  .pp-view-note { font-size: 13px; padding: 10px 12px; border-radius: 3px; background: var(--action-bg); margin-bottom: 18px; }
+
+  @media (max-width: 700px) {
+    .pp-q { grid-template-columns: 28px 1fr; }
+    .pp-q .pp-field { grid-column: 2; }
+    .pp-grid { grid-template-columns: 1fr 1fr; }
+    .pp-grid .gh { display: none; }
+    .pp-grid .gr-label { grid-column: 1 / -1; padding-bottom: 6px; }
+    .pp-grid .gr.cell { border-top: 0; padding-top: 0; }
+    .pp-cell-tag em { display: inline; }
+  }
 </style>
 </head>
 <body>
@@ -632,6 +845,104 @@
 
   <div id="bannerSlot"></div>
 
+  <nav class="view-tabs" role="tablist" aria-label="Dec 1 Count sections">
+    <button role="tab" id="tabRegister" aria-controls="registerView" aria-selected="true" data-view="register">Error Register</button>
+    <button role="tab" id="tabPP" aria-controls="ppView" aria-selected="false" data-view="parentally-placed">Parentally-Placed Data <span class="tab-badge" id="ppTabBadge">—</span></button>
+  </nav>
+
+  <div id="ppView" role="tabpanel" aria-labelledby="tabPP" hidden>
+    <div class="pp-top">
+      <div>
+        <h2>Parentally-Placed Private School &amp; Home Schooled Students</h2>
+        <p>The eight numbers VDOE asks for on the <strong>Parentally-Placed</strong> page of the December 1 Child Count (IDEA, 34 CFR §300.132). Numbers save automatically as you type, and anyone with access sees them right away.</p>
+      </div>
+      <div class="pp-year">
+        <label for="ppYear">December 1 Child Count year</label>
+        <select id="ppYear"></select>
+      </div>
+    </div>
+
+    <div class="pp-view-note" id="ppViewOnlyNote" hidden>You have view-only access, so these numbers can be seen but not changed.</div>
+
+    <div class="pp-status" id="ppStatus">
+      <div class="pp-status-text">
+        <strong id="ppStatusTitle">Not started</strong>
+        <span id="ppStatusSub">Enter all eight numbers, then mark the form ready.</span>
+        <div class="pp-progress" id="ppProgress"></div>
+      </div>
+      <div class="pp-status-actions">
+        <button id="ppReadyBtn">Mark ready for SSWS entry</button>
+        <button id="ppEnteredBtn" class="ok" hidden>Mark entered in SSWS</button>
+        <button id="ppUndoBtn" class="ghost small" hidden>Undo</button>
+      </div>
+    </div>
+
+    <div class="pp-block">
+      <div class="pp-block-head">
+        <h3>Section 1 — Evaluations &amp; eligibility</h3>
+        <span class="pp-window" id="ppWindow1"></span>
+      </div>
+      <div class="pp-q">
+        <div class="pp-num">1</div>
+        <div class="pp-qtext">The number of parentally-placed and home schooled children <strong>evaluated</strong> in the 12 months preceding the December 1 Child Count.</div>
+        <div class="pp-field"><input data-q="q1" inputmode="numeric" autocomplete="off" aria-label="Question 1: children evaluated"><div class="pp-meta" data-meta="q1"></div></div>
+      </div>
+      <div class="pp-q">
+        <div class="pp-num">2</div>
+        <div class="pp-qtext">The number of parentally-placed and home schooled children determined to be children with disabilities that were <strong>found eligible</strong> for special education in the 12 months preceding the December 1 Child Count.</div>
+        <div class="pp-field"><input data-q="q2" inputmode="numeric" autocomplete="off" aria-label="Question 2: children found eligible"><div class="pp-meta" data-meta="q2"></div></div>
+      </div>
+    </div>
+
+    <div class="pp-block">
+      <div class="pp-block-head">
+        <h3>Section 2 — Eligible &amp; served</h3>
+      </div>
+      <div class="pp-grid">
+        <div class="gh"></div>
+        <div class="gh"><b>Ages 2–21</b>611 funds</div>
+        <div class="gh"><b>Ages 2–5</b>619 funds</div>
+
+        <div class="gr gr-label"><strong>Eligible for services</strong><span>Total number of parentally-placed and home schooled children with disabilities that are eligible for receiving services.</span></div>
+        <div class="gr cell pp-field"><div class="pp-cell-tag">Q3 <em>Ages 2–21 · 611</em></div><input data-q="q3" inputmode="numeric" autocomplete="off" aria-label="Question 3: eligible, ages 2 to 21, 611 funds"><div class="pp-meta" data-meta="q3"></div></div>
+        <div class="gr cell pp-field"><div class="pp-cell-tag">Q4 <em>Ages 2–5 · 619</em></div><input data-q="q4" inputmode="numeric" autocomplete="off" aria-label="Question 4: eligible, ages 2 to 5, 619 funds"><div class="pp-meta" data-meta="q4"></div></div>
+
+        <div class="gr gr-label"><strong>Eligible, not currently receiving services</strong><span>Number of eligible parentally-placed and home schooled students not currently receiving services.</span></div>
+        <div class="gr cell pp-field"><div class="pp-cell-tag">Q5 <em>Ages 2–21 · 611</em></div><input data-q="q5" inputmode="numeric" autocomplete="off" aria-label="Question 5: eligible not receiving services, ages 2 to 21, 611 funds"><div class="pp-meta" data-meta="q5"></div></div>
+        <div class="gr cell pp-field"><div class="pp-cell-tag">Q6 <em>Ages 2–5 · 619</em></div><input data-q="q6" inputmode="numeric" autocomplete="off" aria-label="Question 6: eligible not receiving services, ages 2 to 5, 619 funds"><div class="pp-meta" data-meta="q6"></div></div>
+
+        <div class="gr gr-label"><strong>Served as of December 1</strong><span id="ppServedText">Number of parentally-placed and home school children served as of December 1.</span></div>
+        <div class="gr cell pp-field"><div class="pp-cell-tag">Q7 <em>Ages 2–21 · 611</em></div><input data-q="q7" inputmode="numeric" autocomplete="off" aria-label="Question 7: served as of December 1, ages 2 to 21, 611 funds"><div class="pp-meta" data-meta="q7"></div></div>
+        <div class="gr cell pp-field"><div class="pp-cell-tag">Q8 <em>Ages 2–5 · 619</em></div><input data-q="q8" inputmode="numeric" autocomplete="off" aria-label="Question 8: served as of December 1, ages 2 to 5, 619 funds"><div class="pp-meta" data-meta="q8"></div></div>
+      </div>
+    </div>
+
+    <section class="pp-checks">
+      <h2 class="section-title">Quick consistency checks</h2>
+      <ul id="ppChecks"></ul>
+      <p class="fine">These are common-sense comparisons between the numbers above, not official VDOE edit checks. A "Check" is a prompt to double-check, not necessarily an error.</p>
+    </section>
+
+    <section class="pp-notes">
+      <h2 class="section-title">Notes</h2>
+      <textarea id="ppNotes" placeholder="Where the numbers came from, anything unusual this year, questions for the reviewer…"></textarea>
+      <div class="pp-actions">
+        <span class="import-note" id="ppNotesMeta"></span>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Share &amp; copy</h2>
+      <div class="pp-actions">
+        <button class="ghost small" id="ppCopyLinkBtn">Copy direct link to this form</button>
+        <button class="ghost small" id="ppCopyValuesBtn">Copy all 8 numbers</button>
+        <span class="import-note" id="ppCopyNote"></span>
+      </div>
+      <p class="import-note" style="margin-top:10px;">The direct link opens straight to this tab after sign-in — send it to whoever is entering the numbers. "Copy all 8 numbers" puts them on your clipboard as a numbered list for entering on the VDOE screen.</p>
+    </section>
+  </div>
+
+  <div id="registerView" role="tabpanel" aria-labelledby="tabRegister">
   <section>
     <details class="howto">
       <summary>How this works</summary>
@@ -716,6 +1027,7 @@
     </div>
     <div id="schoolsSlot"></div>
   </section>
+  </div><!-- /registerView -->
 
 </div>
 
@@ -979,6 +1291,7 @@ if (!CONFIG_IS_PLACEHOLDER){
 
   function boot(){
     setSyncStatus('syncing…');
+    ppStart();
 
     onSnapshot(collection(fsdb, 'dec1_errors'), function(snap){
       errorsById = new Map();
@@ -1142,12 +1455,17 @@ if (!CONFIG_IS_PLACEHOLDER){
       var errorsArr = errorsSnap.docs.map(function(d){ return Object.assign({ id: d.id }, d.data()); });
       var histSnap = await getDoc(doc(fsdb, 'dec1_meta', 'history'));
       var historyArr = (histSnap.exists() && histSnap.data().runs) || [];
+      var metaSnap = await getDocs(collection(fsdb, 'dec1_meta'));
+      var ppArr = metaSnap.docs
+        .filter(function(d){ return d.id.indexOf('parentally_placed_') === 0; })
+        .map(function(d){ return Object.assign({ id: d.id }, d.data()); });
 
       var payload = {
         exportedAt: nowIso(),
         exportedBy: currentUser ? currentUser.email : null,
         errors: errorsArr,
-        history: historyArr
+        history: historyArr,
+        parentallyPlaced: ppArr
       };
       var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       var url = URL.createObjectURL(blob);
@@ -1159,7 +1477,7 @@ if (!CONFIG_IS_PLACEHOLDER){
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      setBackupNote('Exported ' + errorsArr.length + ' rows and ' + historyArr.length + ' history entries.');
+      setBackupNote('Exported ' + errorsArr.length + ' rows, ' + historyArr.length + ' history entries, and ' + ppArr.length + ' Parentally-Placed year(s).');
     } catch(e){
       setBackupNote('Export failed: ' + (e && e.message ? e.message : e));
     }
@@ -1196,6 +1514,15 @@ if (!CONFIG_IS_PLACEHOLDER){
       }
       if (Array.isArray(payload.history) && payload.history.length){
         await setDoc(doc(fsdb, 'dec1_meta', 'history'), { runs: payload.history });
+      }
+      if (Array.isArray(payload.parentallyPlaced)){
+        await Promise.all(payload.parentallyPlaced.map(function(row){
+          var id = row.id;
+          if (!id || id.indexOf('parentally_placed_') !== 0) return null;
+          var data = Object.assign({}, row);
+          delete data.id;
+          return setDoc(doc(fsdb, 'dec1_meta', id), data);
+        }));
       }
       setBackupNote('Restored ' + payload.errors.length + ' rows.');
       await refreshErrors_manual();
@@ -1591,6 +1918,381 @@ if (!CONFIG_IS_PLACEHOLDER){
       applyTheme(toggle.checked);
       try { localStorage.setItem('dec1-register-theme', toggle.checked ? 'dark' : 'light'); } catch(e){}
     });
+  }
+
+
+  // =======================================================================
+  // Parentally-Placed data tab
+  // One Firestore doc per count year: dec1_meta/parentally_placed_<YEAR>
+  //   { countYear, values:{q1..q8: int|null}, fieldMeta:{qN:{by,name,at}},
+  //     notes, notesMeta:{by,name,at}, readyBy:{by,name,at}|null,
+  //     enteredBy:{by,name,at}|null, updatedAt }
+  // Lives under dec1_meta, so the existing Firestore rules already cover it
+  // (rcps.org + extra emails can write, doe.virginia.gov can read).
+  // =======================================================================
+  var PP_QS = ['q1','q2','q3','q4','q5','q6','q7','q8'];
+  var PP_HASH = 'parentally-placed';
+  var ppYear = null;
+  var ppData = {};
+  var ppUnsub = null;
+  var ppTimers = {};
+  var ppNotesTimer = null;
+  var ppSaving = {};
+
+  function ppDefaultYear(){
+    // Jul–Dec → this year's Dec 1 count; Jan–Jun → still finishing last year's.
+    var d = new Date();
+    return d.getMonth() >= 6 ? d.getFullYear() : d.getFullYear() - 1;
+  }
+  function ppDocRef(){ return doc(fsdb, 'dec1_meta', 'parentally_placed_' + ppYear); }
+  function ppWho(){
+    return {
+      by: currentUser ? currentUser.email : null,
+      name: currentUser ? (currentUser.displayName || currentUser.email) : null,
+      at: nowIso()
+    };
+  }
+  function ppWhen(iso){
+    if (!iso) return '';
+    var d = new Date(iso);
+    return d.toLocaleDateString(undefined, { month:'short', day:'numeric' }) + ', ' +
+           d.toLocaleTimeString(undefined, { hour:'numeric', minute:'2-digit' });
+  }
+  function ppFirstName(m){
+    if (!m) return 'someone';
+    var n = m.name || m.by || 'someone';
+    return n.indexOf('@') !== -1 ? n.split('@')[0] : n;
+  }
+  function ppVal(q){
+    var v = ppData.values ? ppData.values[q] : null;
+    return (v === undefined || v === null) ? null : v;
+  }
+  function ppFilledCount(){
+    return PP_QS.filter(function(q){ return ppVal(q) !== null; }).length;
+  }
+  function ppParse(raw){
+    var s = String(raw == null ? '' : raw).replace(/[,\s]/g, '');
+    if (s === '') return { ok: true, value: null };
+    if (/^\d+$/.test(s)) return { ok: true, value: parseInt(s, 10) };
+    return { ok: false };
+  }
+
+  // ---------- view switching (tabs + #parentally-placed deep link) ----------
+  function setView(view, fromHash){
+    var isPP = view === PP_HASH;
+    document.getElementById('ppView').hidden = !isPP;
+    document.getElementById('registerView').hidden = isPP;
+    document.getElementById('tabPP').setAttribute('aria-selected', isPP ? 'true' : 'false');
+    document.getElementById('tabRegister').setAttribute('aria-selected', isPP ? 'false' : 'true');
+    if (!fromHash){
+      var url = location.pathname + location.search + (isPP ? '#' + PP_HASH : '');
+      try { history.replaceState(null, '', url); } catch(e){}
+    }
+  }
+  function viewFromHash(){ return location.hash === '#' + PP_HASH ? PP_HASH : 'register'; }
+
+  // ---------- year picker ----------
+  function ppInitYears(){
+    var sel = document.getElementById('ppYear');
+    var def = ppDefaultYear();
+    sel.innerHTML = '';
+    for (var y = def + 1; y >= def - 3; y--){
+      var o = document.createElement('option');
+      o.value = String(y);
+      o.textContent = 'Dec 1, ' + y + (y === def ? ' (current)' : '');
+      sel.appendChild(o);
+    }
+    sel.value = String(def);
+    ppYear = def;
+    sel.addEventListener('change', function(){
+      ppFlushAll();
+      ppYear = parseInt(sel.value, 10);
+      ppSubscribe();
+    });
+  }
+
+  function ppSubscribe(){
+    if (ppUnsub){ ppUnsub(); ppUnsub = null; }
+    ppData = {};
+    PP_QS.forEach(function(q){
+      var inp = document.querySelector('#ppView input[data-q="' + q + '"]');
+      inp.value = ''; inp.classList.remove('invalid');
+    });
+    document.getElementById('ppNotes').value = '';
+    document.getElementById('ppWindow1').textContent =
+      'Dec 2, ' + (ppYear - 1) + ' – Dec 1, ' + ppYear;
+    document.getElementById('ppServedText').textContent =
+      'Number of parentally-placed and home school children served as of December 1, ' + ppYear + '.';
+    ppRender();
+    ppUnsub = onSnapshot(ppDocRef(), function(snap){
+      ppData = snap.exists() ? snap.data() : {};
+      ppRender();
+    }, function(err){
+      showBanner('Lost the live connection to the Parentally-Placed data (' + err.code + '). Reload the page to reconnect.');
+    });
+  }
+
+  // ---------- saving ----------
+  async function ppSaveField(q){
+    var inp = document.querySelector('#ppView input[data-q="' + q + '"]');
+    var meta = document.querySelector('#ppView [data-meta="' + q + '"]');
+    var parsed = ppParse(inp.value);
+    if (!parsed.ok){
+      inp.classList.add('invalid');
+      meta.className = 'pp-meta err';
+      meta.textContent = 'Whole numbers only';
+      return;
+    }
+    inp.classList.remove('invalid');
+    if (parsed.value === ppVal(q)) { ppRenderMeta(q); return; }
+    var payload = { countYear: ppYear, updatedAt: nowIso(), values: {}, fieldMeta: {} };
+    payload.values[q] = parsed.value;
+    payload.fieldMeta[q] = ppWho();
+    var wasSignedOff = !!(ppData.readyBy || ppData.enteredBy);
+    if (wasSignedOff){ payload.readyBy = null; payload.enteredBy = null; }
+    ppSaving[q] = true;
+    meta.className = 'pp-meta saving';
+    meta.textContent = 'Saving…';
+    try {
+      await setDoc(ppDocRef(), payload, { merge: true });
+      if (wasSignedOff){
+        showBanner('A number changed after the form was marked ready, so it is back to "In progress". Mark it ready again when finished.');
+      }
+    } catch(e){
+      meta.className = 'pp-meta err';
+      meta.textContent = 'Not saved — ' + (e && e.code ? e.code : 'error');
+      ppSaving[q] = false;
+      return;
+    }
+    ppSaving[q] = false;
+    ppRenderMeta(q);
+  }
+  function ppQueueSave(q, delay){
+    clearTimeout(ppTimers[q]);
+    ppTimers[q] = setTimeout(function(){ ppTimers[q] = null; ppSaveField(q); }, delay);
+  }
+  function ppFlushAll(){
+    PP_QS.forEach(function(q){
+      if (ppTimers[q]){ clearTimeout(ppTimers[q]); ppTimers[q] = null; ppSaveField(q); }
+    });
+    if (ppNotesTimer){ clearTimeout(ppNotesTimer); ppNotesTimer = null; ppSaveNotes(); }
+  }
+  async function ppSaveNotes(){
+    var val = document.getElementById('ppNotes').value;
+    if (val === (ppData.notes || '')) return;
+    var metaEl = document.getElementById('ppNotesMeta');
+    metaEl.textContent = 'Saving…';
+    try {
+      await setDoc(ppDocRef(), { countYear: ppYear, notes: val, notesMeta: ppWho(), updatedAt: nowIso() }, { merge: true });
+    } catch(e){
+      metaEl.textContent = 'Notes not saved — ' + (e && e.code ? e.code : 'error');
+    }
+  }
+  async function ppSetSignoff(field, value){
+    var payload = { updatedAt: nowIso(), countYear: ppYear };
+    payload[field] = value;
+    if (field === 'readyBy' && value === null) payload.enteredBy = null;
+    try { await setDoc(ppDocRef(), payload, { merge: true }); }
+    catch(e){ showBanner('Could not update the status (' + (e && e.code ? e.code : e) + ').'); }
+  }
+
+  // ---------- rendering ----------
+  function ppRenderMeta(q){
+    var meta = document.querySelector('#ppView [data-meta="' + q + '"]');
+    if (!meta || ppSaving[q]) return;
+    var inp = document.querySelector('#ppView input[data-q="' + q + '"]');
+    if (inp.classList.contains('invalid')) return;
+    var m = ppData.fieldMeta ? ppData.fieldMeta[q] : null;
+    meta.className = 'pp-meta';
+    meta.textContent = (m && ppVal(q) !== null) ? ppFirstName(m) + ' · ' + ppWhen(m.at) : '';
+  }
+
+  function ppChecks(){
+    var v = {}; PP_QS.forEach(function(q){ v[q] = ppVal(q); });
+    var has = function(){ for (var i=0;i<arguments.length;i++) if (v[arguments[i]] === null) return false; return true; };
+    var out = [];
+    function cmp(a, b, msg){
+      if (!has(a, b)) return;
+      if (v[a] > v[b]) out.push({ cls:'warn', text: msg + ' (Q' + a.slice(1) + ' = ' + v[a] + ', Q' + b.slice(1) + ' = ' + v[b] + ').' });
+    }
+    cmp('q2','q1','More children found eligible than were evaluated');
+    cmp('q4','q3','More eligible ages 2–5 than ages 2–21 — ages 2–5 fall inside the 2–21 range');
+    cmp('q5','q3','More eligible-but-not-served (2–21) than total eligible (2–21)');
+    cmp('q6','q4','More eligible-but-not-served (2–5) than total eligible (2–5)');
+    cmp('q7','q3','More served (2–21) than total eligible (2–21)');
+    cmp('q8','q4','More served (2–5) than total eligible (2–5)');
+    cmp('q6','q5','More not-served ages 2–5 than ages 2–21');
+    cmp('q8','q7','More served ages 2–5 than ages 2–21');
+    if (has('q3','q5','q7')){
+      var s = v.q5 + v.q7;
+      out.push({ cls: s === v.q3 ? 'ok' : 'info',
+        text: 'Ages 2–21: not receiving services (Q5) + served (Q7) = ' + s + '; total eligible (Q3) = ' + v.q3 + '.' +
+              (s === v.q3 ? '' : ' These would match if every eligible child is counted as either served or not served.') });
+    }
+    if (has('q4','q6','q8')){
+      var t = v.q6 + v.q8;
+      out.push({ cls: t === v.q4 ? 'ok' : 'info',
+        text: 'Ages 2–5: not receiving services (Q6) + served (Q8) = ' + t + '; total eligible (Q4) = ' + v.q4 + '.' +
+              (t === v.q4 ? '' : ' These would match if every eligible child is counted as either served or not served.') });
+    }
+    return out;
+  }
+
+  function ppRender(){
+    if (!ppYear) return;
+    var view = isViewOnly();
+    PP_QS.forEach(function(q){
+      var inp = document.querySelector('#ppView input[data-q="' + q + '"]');
+      var mine = document.activeElement === inp || ppTimers[q] || ppSaving[q];
+      if (!mine && !inp.classList.contains('invalid')){
+        var val = ppVal(q);
+        inp.value = val === null ? '' : String(val);
+      }
+      inp.classList.toggle('empty', inp.value === '');
+      inp.disabled = view;
+      ppRenderMeta(q);
+    });
+
+    var notes = document.getElementById('ppNotes');
+    if (document.activeElement !== notes && !ppNotesTimer) notes.value = ppData.notes || '';
+    notes.disabled = view;
+    var nm = ppData.notesMeta;
+    document.getElementById('ppNotesMeta').textContent = (nm && ppData.notes) ? 'Last edited by ' + ppFirstName(nm) + ' · ' + ppWhen(nm.at) : '';
+
+    var filled = ppFilledCount();
+    var ready = ppData.readyBy, entered = ppData.enteredBy;
+    var box = document.getElementById('ppStatus');
+    var title = document.getElementById('ppStatusTitle');
+    var sub = document.getElementById('ppStatusSub');
+    var badge = document.getElementById('ppTabBadge');
+    box.classList.remove('ready','done');
+    badge.className = 'tab-badge';
+    if (entered){
+      box.classList.add('done'); badge.classList.add('done');
+      title.textContent = 'Entered in SSWS';
+      sub.textContent = 'Entered by ' + ppFirstName(entered) + ' · ' + ppWhen(entered.at) +
+        ' — marked ready by ' + ppFirstName(ready) + ' · ' + ppWhen(ready && ready.at);
+      badge.textContent = 'Entered ✓';
+    } else if (ready){
+      box.classList.add('ready'); badge.classList.add('ready');
+      title.textContent = 'Ready for SSWS entry';
+      sub.textContent = 'Marked ready by ' + ppFirstName(ready) + ' · ' + ppWhen(ready.at) + '. Changing any number puts it back to In progress.';
+      badge.textContent = 'Ready';
+    } else if (filled === 0){
+      title.textContent = 'Not started';
+      sub.textContent = 'Enter all eight numbers (use 0 where none), then mark the form ready.';
+      badge.textContent = '0/8';
+    } else if (filled < 8){
+      title.textContent = 'In progress';
+      sub.textContent = 'Blank boxes still need a number — enter 0 where there are none.';
+      badge.textContent = filled + '/8';
+    } else {
+      title.textContent = 'All 8 numbers entered';
+      sub.textContent = 'Review the checks below, then mark the form ready for SSWS entry.';
+      badge.textContent = '8/8';
+    }
+    document.getElementById('ppProgress').textContent = filled + ' of 8 entered';
+
+    var readyBtn = document.getElementById('ppReadyBtn');
+    var enteredBtn = document.getElementById('ppEnteredBtn');
+    var undoBtn = document.getElementById('ppUndoBtn');
+    readyBtn.hidden = !!ready || view;
+    readyBtn.disabled = filled < 8;
+    readyBtn.title = filled < 8 ? 'Fill in all eight numbers first (0 is fine)' : '';
+    enteredBtn.hidden = !ready || !!entered || view;
+    undoBtn.hidden = !(ready || entered) || view;
+    undoBtn.textContent = entered ? 'Undo "entered"' : 'Undo "ready"';
+
+    var checks = ppChecks();
+    var list = document.getElementById('ppChecks');
+    if (filled === 0){
+      list.innerHTML = '<li>Checks appear here as numbers are entered.</li>';
+    } else {
+      var warns = checks.filter(function(c){ return c.cls === 'warn'; });
+      var html = checks.map(function(c){
+        return '<li class="' + (c.cls === 'info' ? '' : c.cls) + '">' + escapeHtml(c.text) + '</li>';
+      }).join('');
+      if (!warns.length) html = '<li class="ok">No numbers are larger than the totals they belong to.</li>' + html;
+      list.innerHTML = html;
+    }
+  }
+
+  // ---------- wiring ----------
+  function ppWire(){
+    document.getElementById('tabRegister').addEventListener('click', function(){ setView('register'); });
+    document.getElementById('tabPP').addEventListener('click', function(){ setView(PP_HASH); });
+    window.addEventListener('hashchange', function(){ setView(viewFromHash(), true); });
+
+    PP_QS.forEach(function(q, idx){
+      var inp = document.querySelector('#ppView input[data-q="' + q + '"]');
+      inp.addEventListener('input', function(){
+        inp.classList.remove('invalid');
+        inp.classList.toggle('empty', inp.value === '');
+        ppQueueSave(q, 900);
+      });
+      inp.addEventListener('blur', function(){
+        if (ppTimers[q]){ clearTimeout(ppTimers[q]); ppTimers[q] = null; }
+        ppSaveField(q);
+      });
+      inp.addEventListener('keydown', function(e){
+        if (e.key === 'Enter'){
+          e.preventDefault();
+          var next = document.querySelector('#ppView input[data-q="' + PP_QS[idx + 1] + '"]');
+          if (next) next.focus(); else inp.blur();
+        }
+      });
+    });
+
+    var notes = document.getElementById('ppNotes');
+    notes.addEventListener('input', function(){
+      clearTimeout(ppNotesTimer);
+      ppNotesTimer = setTimeout(function(){ ppNotesTimer = null; ppSaveNotes(); }, 900);
+    });
+    notes.addEventListener('blur', function(){
+      if (ppNotesTimer){ clearTimeout(ppNotesTimer); ppNotesTimer = null; }
+      ppSaveNotes();
+    });
+
+    document.getElementById('ppReadyBtn').addEventListener('click', function(){
+      ppFlushAll();
+      if (ppFilledCount() < 8) return;
+      var warns = ppChecks().filter(function(c){ return c.cls === 'warn'; });
+      if (warns.length && !confirm(warns.length + ' consistency check' + (warns.length === 1 ? '' : 's') +
+          ' flagged something to double-check. Mark ready anyway?')) return;
+      ppSetSignoff('readyBy', ppWho());
+    });
+    document.getElementById('ppEnteredBtn').addEventListener('click', function(){ ppSetSignoff('enteredBy', ppWho()); });
+    document.getElementById('ppUndoBtn').addEventListener('click', function(){
+      if (ppData.enteredBy) ppSetSignoff('enteredBy', null);
+      else ppSetSignoff('readyBy', null);
+    });
+
+    document.getElementById('ppCopyLinkBtn').addEventListener('click', async function(){
+      var link = location.origin + location.pathname + '#' + PP_HASH;
+      try { await navigator.clipboard.writeText(link); document.getElementById('ppCopyNote').textContent = 'Link copied.'; }
+      catch(e){ document.getElementById('ppCopyNote').textContent = link; }
+    });
+    document.getElementById('ppCopyValuesBtn').addEventListener('click', async function(){
+      var lines = ['Parentally-Placed — December 1 Child Count ' + ppYear];
+      PP_QS.forEach(function(q, i){ var v = ppVal(q); lines.push((i + 1) + ': ' + (v === null ? '(blank)' : v)); });
+      try { await navigator.clipboard.writeText(lines.join('\n')); document.getElementById('ppCopyNote').textContent = 'Numbers copied.'; }
+      catch(e){ document.getElementById('ppCopyNote').textContent = 'Copy failed — select and copy them from the boxes instead.'; }
+    });
+
+    window.addEventListener('beforeunload', ppFlushAll);
+  }
+
+  function ppStart(){
+    if (isViewOnly()) document.getElementById('ppViewOnlyNote').hidden = false;
+    ppSubscribe();
+  }
+
+  ppWire();
+  ppInitYears();
+  setView(viewFromHash(), true);
+  if (location.hash === '#' + PP_HASH){
+    var gp = document.querySelector('#signInGate .gate-card p');
+    if (gp) gp.textContent = 'Sign in with your school division account to enter or view the Parentally-Placed numbers for the December 1 Child Count.';
   }
 
   initTheme();
