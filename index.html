@@ -648,16 +648,6 @@
     margin: 0 0 4px;
   }
   .pp-top p { margin: 0; color: var(--ink-soft); font-size: 13.5px; max-width: 70ch; line-height: 1.5; }
-  .pp-year label { display: block; font-size: 12px; color: var(--ink-soft); margin-bottom: 4px; }
-  .pp-year select {
-    font: inherit;
-    font-size: 14px;
-    padding: 7px 10px;
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    background: var(--paper-raised);
-    color: var(--ink);
-  }
   .pp-status {
     display: flex;
     align-items: center;
@@ -856,10 +846,6 @@
         <h2>Parentally-Placed Private School &amp; Home Schooled Students</h2>
         <p>The eight numbers VDOE asks for on the <strong>Parentally-Placed</strong> page of the December 1 Child Count (IDEA, 34 CFR §300.132). Numbers save automatically as you type, and anyone with access sees them right away.</p>
       </div>
-      <div class="pp-year">
-        <label for="ppYear">December 1 Child Count year</label>
-        <select id="ppYear"></select>
-      </div>
     </div>
 
     <div class="pp-view-note" id="ppViewOnlyNote" hidden>You have view-only access, so these numbers can be seen but not changed.</div>
@@ -939,6 +925,14 @@
         <span class="import-note" id="ppCopyNote"></span>
       </div>
       <p class="import-note" style="margin-top:10px;">The direct link opens straight to this tab after sign-in — send it to whoever is entering the numbers. "Copy all 8 numbers" puts them on your clipboard as a numbered list for entering on the VDOE screen.</p>
+    </section>
+
+    <section id="ppDangerSection">
+      <h2 class="section-title">Start a new reporting period</h2>
+      <div class="danger-zone">
+        <p>Once this year's numbers are entered in SSWS and the December 1 Child Count is fully submitted to VDOE, use this to clear all eight numbers, the notes, and the Ready / Entered status so the form is blank for next year. <strong>This cannot be undone</strong> — use "Export backup (JSON)" on the Error Register tab first if you want a copy. The error rows on the Error Register tab are not affected.</p>
+        <button class="danger-btn" id="ppResetBtn">Clear Parentally-Placed data &amp; start fresh</button>
+      </div>
     </section>
   </div>
 
@@ -1457,7 +1451,7 @@ if (!CONFIG_IS_PLACEHOLDER){
       var historyArr = (histSnap.exists() && histSnap.data().runs) || [];
       var metaSnap = await getDocs(collection(fsdb, 'dec1_meta'));
       var ppArr = metaSnap.docs
-        .filter(function(d){ return d.id.indexOf('parentally_placed_') === 0; })
+        .filter(function(d){ return d.id.indexOf('parentally_placed') === 0; })
         .map(function(d){ return Object.assign({ id: d.id }, d.data()); });
 
       var payload = {
@@ -1518,7 +1512,7 @@ if (!CONFIG_IS_PLACEHOLDER){
       if (Array.isArray(payload.parentallyPlaced)){
         await Promise.all(payload.parentallyPlaced.map(function(row){
           var id = row.id;
-          if (!id || id.indexOf('parentally_placed_') !== 0) return null;
+          if (!id || id.indexOf('parentally_placed') !== 0) return null;
           var data = Object.assign({}, row);
           delete data.id;
           return setDoc(doc(fsdb, 'dec1_meta', id), data);
@@ -1923,7 +1917,8 @@ if (!CONFIG_IS_PLACEHOLDER){
 
   // =======================================================================
   // Parentally-Placed data tab
-  // One Firestore doc per count year: dec1_meta/parentally_placed_<YEAR>
+  // One Firestore doc: dec1_meta/parentally_placed (cleared each year with
+  // the "start fresh" button once the count is submitted)
   //   { countYear, values:{q1..q8: int|null}, fieldMeta:{qN:{by,name,at}},
   //     notes, notesMeta:{by,name,at}, readyBy:{by,name,at}|null,
   //     enteredBy:{by,name,at}|null, updatedAt }
@@ -1944,7 +1939,8 @@ if (!CONFIG_IS_PLACEHOLDER){
     var d = new Date();
     return d.getMonth() >= 6 ? d.getFullYear() : d.getFullYear() - 1;
   }
-  function ppDocRef(){ return doc(fsdb, 'dec1_meta', 'parentally_placed_' + ppYear); }
+  var PP_DOC_ID = 'parentally_placed';
+  function ppDocRef(){ return doc(fsdb, 'dec1_meta', PP_DOC_ID); }
   function ppWho(){
     return {
       by: currentUser ? currentUser.email : null,
@@ -1991,24 +1987,45 @@ if (!CONFIG_IS_PLACEHOLDER){
   }
   function viewFromHash(){ return location.hash === '#' + PP_HASH ? PP_HASH : 'register'; }
 
-  // ---------- year picker ----------
-  function ppInitYears(){
-    var sel = document.getElementById('ppYear');
-    var def = ppDefaultYear();
-    sel.innerHTML = '';
-    for (var y = def + 1; y >= def - 3; y--){
-      var o = document.createElement('option');
-      o.value = String(y);
-      o.textContent = 'Dec 1, ' + y + (y === def ? ' (current)' : '');
-      sel.appendChild(o);
+  // ---------- count year (for the date labels only) ----------
+  function ppInitYear(){ ppYear = ppDefaultYear(); }
+
+  // Earlier builds saved to dec1_meta/parentally_placed_<YEAR>. If the single
+  // doc doesn't exist yet but that one does, carry its numbers over once.
+  var ppMigrated = false;
+  async function ppMigrateLegacy(){
+    if (ppMigrated || isViewOnly()) return;
+    ppMigrated = true;
+    try {
+      var legacy = await getDoc(doc(fsdb, 'dec1_meta', 'parentally_placed_' + ppYear));
+      if (!legacy.exists()) return;
+      var cur = await getDoc(ppDocRef());
+      if (cur.exists()) return;
+      await setDoc(ppDocRef(), legacy.data());
+      await deleteDoc(doc(fsdb, 'dec1_meta', 'parentally_placed_' + ppYear));
+    } catch(e){ /* best effort — the form still works without it */ }
+  }
+
+  async function ppResetAll(){
+    ppFlushAll();
+    var entered = !!ppData.enteredBy;
+    var msg = 'Clear all eight Parentally-Placed numbers, the notes, and the Ready / Entered status?\n\nThis cannot be undone.';
+    if (!entered){
+      msg = 'These numbers have NOT been marked "Entered in SSWS" yet.\n\n' + msg;
     }
-    sel.value = String(def);
-    ppYear = def;
-    sel.addEventListener('change', function(){
-      ppFlushAll();
-      ppYear = parseInt(sel.value, 10);
-      ppSubscribe();
-    });
+    if (!confirm(msg)) return;
+    if (!entered && prompt('Type CLEAR to confirm clearing numbers that were never marked entered in SSWS.') !== 'CLEAR') return;
+    try {
+      await deleteDoc(ppDocRef());
+      PP_QS.forEach(function(q){
+        var inp = document.querySelector('#ppView input[data-q="' + q + '"]');
+        inp.value = ''; inp.classList.remove('invalid');
+      });
+      document.getElementById('ppNotes').value = '';
+      showBanner('Parentally-Placed data cleared — the form is blank and ready for the next December 1 Child Count.');
+    } catch(e){
+      showBanner('Could not clear the Parentally-Placed data (' + (e && e.code ? e.code : e) + ').');
+    }
   }
 
   function ppSubscribe(){
@@ -2267,6 +2284,7 @@ if (!CONFIG_IS_PLACEHOLDER){
       else ppSetSignoff('readyBy', null);
     });
 
+    document.getElementById('ppResetBtn').addEventListener('click', ppResetAll);
     document.getElementById('ppCopyLinkBtn').addEventListener('click', async function(){
       var link = location.origin + location.pathname + '#' + PP_HASH;
       try { await navigator.clipboard.writeText(link); document.getElementById('ppCopyNote').textContent = 'Link copied.'; }
@@ -2283,12 +2301,16 @@ if (!CONFIG_IS_PLACEHOLDER){
   }
 
   function ppStart(){
-    if (isViewOnly()) document.getElementById('ppViewOnlyNote').hidden = false;
+    if (isViewOnly()){
+      document.getElementById('ppViewOnlyNote').hidden = false;
+      document.getElementById('ppDangerSection').style.display = 'none';
+    }
     ppSubscribe();
+    ppMigrateLegacy();
   }
 
   ppWire();
-  ppInitYears();
+  ppInitYear();
   setView(viewFromHash(), true);
   if (location.hash === '#' + PP_HASH){
     var gp = document.querySelector('#signInGate .gate-card p');
